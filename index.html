@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFFFGUIDE – Free Fire Diamond Guide & Tips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07071A;
+      --surface:   #0F0F2E;
+      --card:      #16164A;
+      --cardLight: #1E1E5E;
+      --purple:    #5B2D8E;
+      --purpleL:   #7B3FBE;
+      --gold:      #FFD700;
+      --goldD:     #FF8C00;
+      --cyan:      #00E5FF;
+      --white:     #FFFFFF;
+      --textSec:   #B0B0D0;
+      --divider:   #2A2A5A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── Stars background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 5%,  rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 8%,  rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 12%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 22%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 18%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 45%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 60%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 75%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 90%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 92% 92%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 35%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 15%, rgba(255,255,255,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 55%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 50%, rgba(255,255,255,.3) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout helpers ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .section    { padding: 100px 0; }
+    .section-sm { padding: 60px 0; }
+
+    /* ── Gradients ── */
+    .grad-text {
+      background: linear-gradient(135deg, var(--gold), var(--goldD));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-purple {
+      background: linear-gradient(135deg, var(--purple), var(--purpleL));
+    }
+    .grad-gold {
+      background: linear-gradient(135deg, var(--gold), var(--goldD));
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7,7,26,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--purpleL));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(123,63,190,.5);
+    }
+    .nav-logo-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--textSec);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .5px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--purple), var(--purpleL));
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 600 !important;
+      transition: box-shadow .2s !important;
+    }
+    .nav-cta:hover { box-shadow: 0 0 20px rgba(123,63,190,.6); color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #about {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,215,0,.1);
+      border: 1px solid rgba(255,215,0,.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--textSec);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--purpleL));
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(91,45,142,.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(91,45,142,.6);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid var(--divider);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--purpleL);
+      background: rgba(123,63,190,.1);
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .diamond-big {
+      width: 260px; height: 260px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--surface), var(--card));
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      position: relative;
+      box-shadow:
+        0 0 60px rgba(123,63,190,.3),
+        0 0 120px rgba(0,229,255,.1),
+        inset 0 1px 0 rgba(255,255,255,.05);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-16px); }
+    }
+    .glow-ring {
+      position: absolute;
+      inset: -20px;
+      border-radius: 48px;
+      background: radial-gradient(ellipse, rgba(123,63,190,.2) 0%, transparent 70%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .6; transform: scale(1); }
+      50%      { opacity: 1;  transform: scale(1.05); }
+    }
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      font-size: 20px;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    .sparkle:nth-child(1) { top: -10px; right: 20px; animation-delay: 0s; }
+    .sparkle:nth-child(2) { bottom: 10px; left: -10px; animation-delay: .6s; }
+    .sparkle:nth-child(3) { top: 40px; left: -20px; font-size: 14px; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(.5); }
+      50%      { opacity: 1; transform: scale(1); }
+    }
+    .stat-chips {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .stat-chip {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .stat-chip .val { color: var(--gold); }
+
+    /* ── FEATURES ── */
+    #app { background: linear-gradient(180deg, transparent, rgba(91,45,142,.05), transparent); }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--purpleL);
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--purpleL));
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--textSec);
+      font-size: 17px;
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: linear-gradient(135deg, var(--cardLight), var(--card));
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    .icon-purple { background: rgba(91,45,142,.25); }
+    .icon-gold   { background: rgba(255,215,0,.15); }
+    .icon-cyan   { background: rgba(0,229,255,.12); }
+    .icon-green  { background: rgba(0,230,118,.12); }
+    .icon-orange { background: rgba(255,109,0,.15); }
+    .icon-blue   { background: rgba(21,101,192,.2); }
+    .feature-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: var(--textSec);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ── COMPANY ── */
+    #company .company-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .company-img {
+      background: linear-gradient(135deg, var(--surface), var(--card));
+      border: 1px solid var(--divider);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .company-img::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(123,63,190,.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .company-big-diamond {
+      font-size: 80px;
+      display: block;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px rgba(0,229,255,.4));
+    }
+    .company-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--goldD));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      color: var(--textSec);
+      margin-top: 4px;
+    }
+    .company-text .section-sub { max-width: 100%; margin-bottom: 32px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+    }
+    .contact-list .ci {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-list a { color: var(--white); text-decoration: none; }
+    .contact-list a:hover { color: var(--gold); }
+
+    /* ── DIVIDER ── */
+    .hr { height: 1px; background: var(--divider); margin: 0; }
+
+    /* ── LEGAL ── */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 36px 32px;
+    }
+    .legal-card h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .legal-date {
+      font-size: 12px;
+      color: var(--textSec);
+      margin-bottom: 24px;
+      letter-spacing: .5px;
+    }
+    .legal-section {
+      margin-bottom: 20px;
+    }
+    .legal-section h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .legal-section p, .legal-section li {
+      font-size: 13px;
+      color: var(--textSec);
+      line-height: 1.7;
+    }
+    .legal-section ul { padding-left: 16px; }
+    .legal-section li { margin-bottom: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--divider);
+      padding: 40px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 6px; }
+    .footer-copy { font-size: 13px; color: var(--textSec); }
+    .footer-craft {
+      font-size: 12px;
+      color: var(--divider);
+      letter-spacing: 1px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      color: var(--textSec);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── Hamburger mobile ── */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner, .company-inner, .legal-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .diamond-big { width: 200px; height: 200px; font-size: 90px; }
+      .stat-chips { position: static; transform: none; margin-top: 32px; justify-content: center; }
+      .section { padding: 60px 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#about" class="nav-logo">
+        <div class="nav-logo-icon">💎</div>
+        <span class="nav-logo-text">FFFF<span>GUIDE</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#company" class="nav-cta">Get the App</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            ✦ FREE FIRE DIAMOND GUIDE ✦
+          </div>
+          <h1 class="hero-title">
+            Earn more diamonds,<br/>
+            <span class="grad-text">every single day.</span>
+          </h1>
+          <p class="hero-sub">
+            FFFFGUIDE is your ultimate companion for Free Fire — packed with daily tasks, pro tips, diamond calculators, and everything you need to level up without spending a fortune.
+          </p>
+          <div class="hero-btns">
+            <a href="#app" class="btn-primary">
+              ▶ &nbsp;Explore Features
+            </a>
+            <a href="#company" class="btn-secondary">
+              Contact Us
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div style="position:relative; display:inline-block;">
+            <div class="glow-ring"></div>
+            <div class="diamond-big">
+              💎
+              <span class="sparkle">✦</span>
+              <span class="sparkle">★</span>
+              <span class="sparkle">✦</span>
+            </div>
+            <div class="stat-chips">
+              <div class="stat-chip">💰 <span class="val">160+</span> diamonds/day</div>
+              <div class="stat-chip">⭐ <span class="val">50+</span> tips</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP FEATURES -->
+  <section id="app" class="section">
+    <div class="container">
+      <div class="section-label">THE APP</div>
+      <h2 class="section-title">Everything in <span class="grad-text">one place</span></h2>
+      <p class="section-sub">
+        From daily login rewards to advanced diamond calculators — FFFFGUIDE puts every earning strategy at your fingertips, updated and ready to use.
+      </p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-gold">💰</div>
+          <h3>Daily Diamond Tasks</h3>
+          <p>Complete curated daily missions and events to rack up to 160+ diamonds every day. Never miss a free reward again.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">🧮</div>
+          <h3>Diamond Calculator</h3>
+          <p>Convert currencies, estimate earnings from daily tasks, and plan full-season diamond income with our three-mode calculator.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-cyan">💡</div>
+          <h3>Pro Tips & Tricks</h3>
+          <p>Unlock 50+ expert strategies — from guild contributions to event stacking — ranked by difficulty and diamond yield.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-orange">🕺</div>
+          <h3>Emotes Guide</h3>
+          <p>Browse Normal, Rare, Epic, and Special emotes. Know what's available and how to unlock each one for free.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">🚗</div>
+          <h3>Vehicles Guide</h3>
+          <p>Stats, speed, armor ratings, and seat counts for every vehicle in Free Fire. Pick the right ride for every situation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-green">🗺️</div>
+          <h3>Maps Guide</h3>
+          <p>Detailed breakdowns of Bermuda, Kalahari, Alpine, NeXTerra, and more — zones, strategies, and drop spots covered.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- COMPANY -->
+  <section id="company" class="section">
+    <div class="container">
+      <div class="company-inner">
+        <div class="company-img">
+          <span class="company-big-diamond">💎</span>
+          <div style="font-family:'Rajdhani',sans-serif; font-size:28px; font-weight:700; letter-spacing:3px;">
+            FFFF<span style="color:var(--gold);">GUIDE</span>
+          </div>
+          <p style="color:var(--textSec); font-size:13px; margin-top:8px;">Free Fire Diamond Guide & Tips</p>
+          <div class="company-stats">
+            <div class="stat-box"><div class="num">160+</div><div class="lbl">Diamonds/Day</div></div>
+            <div class="stat-box"><div class="num">50+</div><div class="lbl">Pro Tips</div></div>
+            <div class="stat-box"><div class="num">6</div><div class="lbl">Game Maps</div></div>
+            <div class="stat-box"><div class="num">3</div><div class="lbl">Calculators</div></div>
+          </div>
+        </div>
+        <div class="company-text">
+          <div class="section-label">COMPANY</div>
+          <h2 class="section-title">Built by <span class="grad-text">AZTEC ONLINE</span></h2>
+          <p class="section-sub">
+            AZTEC ONLINE LIMITED is dedicated to building well-crafted, genuinely useful companion apps for the gaming community. FFFFGUIDE reflects our commitment to clean design, real utility, and zero fluff — a thoughtful tool that respects your time and helps you play smarter.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <div class="ci" style="background:rgba(0,229,255,.12);">📧</div>
+              <div>
+                <div style="font-size:11px;color:var(--textSec);margin-bottom:2px;">EMAIL</div>
+                <a href="mailto:apps@azteconline-apps.org">apps@azteconline-apps.org</a>
+              </div>
+            </li>
+            <li>
+              <div class="ci" style="background:rgba(0,230,118,.12);">📞</div>
+              <div>
+                <div style="font-size:11px;color:var(--textSec);margin-bottom:2px;">PHONE</div>
+                <a href="tel:07424320690">07424 320690</a>
+              </div>
+            </li>
+            <li>
+              <div class="ci" style="background:rgba(255,215,0,.12);">🏢</div>
+              <div>
+                <div style="font-size:11px;color:var(--textSec);margin-bottom:2px;">COMPANY</div>
+                <span>AZTEC ONLINE LIMITED</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- LEGAL -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="legal-grid">
+
+        <!-- PRIVACY -->
+        <div class="legal-card" id="privacy">
+          <h2>Privacy Policy</h2>
+          <p class="legal-date">Effective January 2025 &nbsp;·&nbsp; AZTEC ONLINE LIMITED</p>
+
+          <div class="legal-section">
+            <h4>Information We Collect</h4>
+            <p>We may collect account information, device data, and usage analytics to improve your experience within the app.</p>
+          </div>
+          <div class="legal-section">
+            <h4>How We Use It</h4>
+            <ul>
+              <li>To personalise app content and features</li>
+              <li>To serve relevant advertisements via Google AdMob and AppLovin MAX</li>
+              <li>To analyse usage patterns and improve the service</li>
+            </ul>
+          </div>
+          <div class="legal-section">
+            <h4>What We Don't Do</h4>
+            <p>We do <strong style="color:var(--white);">not</strong> sell your personal information to third parties for marketing purposes.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Third-Party Services</h4>
+            <p>The app uses Google AdMob and AppLovin MAX for advertising. These services may collect device identifiers in accordance with their own privacy policies.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Children</h4>
+            <p>Our services are not directed toward children under the age of 13.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Your Rights</h4>
+            <ul>
+              <li>Access or correct your data</li>
+              <li>Request deletion of your data</li>
+              <li>Lodge a complaint with a supervisory authority</li>
+            </ul>
+          </div>
+          <div class="legal-section">
+            <h4>Contact</h4>
+            <p>Privacy questions: <a href="mailto:apps@azteconline-apps.org" style="color:var(--cyan);">apps@azteconline-apps.org</a></p>
+          </div>
+        </div>
+
+        <!-- TERMS -->
+        <div class="legal-card" id="terms">
+          <h2>Terms of Service</h2>
+          <p class="legal-date">Effective January 2025 &nbsp;·&nbsp; AZTEC ONLINE LIMITED</p>
+
+          <div class="legal-section">
+            <h4>Acceptance</h4>
+            <p>By downloading or using FFFFGUIDE, you agree to these Terms. If you do not agree, do not use the app.</p>
+          </div>
+          <div class="legal-section">
+            <h4>License</h4>
+            <p>We grant you a limited, non-exclusive, non-commercial licence for personal use only. You may not copy, modify, or distribute the app or its content.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Permitted Use</h4>
+            <ul>
+              <li>Personal, non-commercial use only</li>
+              <li>No reverse engineering or data scraping</li>
+              <li>No use for unlawful purposes</li>
+            </ul>
+          </div>
+          <div class="legal-section">
+            <h4>Intellectual Property</h4>
+            <p>All content, design, and code within FFFFGUIDE is the property of AZTEC ONLINE LIMITED. Free Fire and related marks are the property of Garena.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Disclaimer</h4>
+            <p>The app is provided "as is" without warranties of any kind. We do not guarantee uninterrupted or error-free service.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Liability</h4>
+            <p>AZTEC ONLINE LIMITED shall not be liable for any indirect, incidental, or consequential damages arising from your use of the app.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Governing Law</h4>
+            <p>These Terms are governed by the laws of England and Wales.</p>
+          </div>
+          <div class="legal-section">
+            <h4>Contact</h4>
+            <p>Questions: <a href="mailto:apps@azteconline-apps.org" style="color:var(--cyan);">apps@azteconline-apps.org</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span style="font-size:20px;">💎</span>
+          <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;letter-spacing:2px;">FFFF<span style="color:var(--gold);">GUIDE</span></span>
+        </div>
+        <p class="footer-copy">© 2025 AZTEC ONLINE LIMITED. All rights reserved.</p>
+        <p class="footer-craft">Crafted with care in England</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#app">App</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="mailto:apps@azteconline-apps.org">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
